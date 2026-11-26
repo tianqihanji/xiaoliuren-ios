@@ -1,0 +1,39 @@
+name: Xiaoliuren
+options:
+  bundleIdPrefix: com.tianqi
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  Xiaoliuren:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Xiaoliuren
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.tianqi.Xiaoliuren
+        MARKETING_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "5"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+
+schemes:
+  Xiaoliuren:
+    build:
+      targets:
+        Xiaoliuren: all
+    run:
+      config: Debug
+    archive:
+      config: Release
