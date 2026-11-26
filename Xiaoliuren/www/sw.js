@@ -1,13 +1,13 @@
 /* 小六壬 · iOS 离线缓存 */
-const CACHE = 'xln-ios-v5-qise';
+const CACHE = 'xln-ios-v6-qise';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-180.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png'
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', function(e){

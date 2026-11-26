@@ -38,7 +38,12 @@ struct WebView: UIViewRepresentable {
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.allowsLinkPreview = false
 
-        if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "www") {
+        // 兼容两种打包布局：优先 www 子目录，回落到 bundle 根目录
+        let candidates = [
+            Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "www"),
+            Bundle.main.url(forResource: "index", withExtension: "html")
+        ]
+        if let url = candidates.compactMap({ $0 }).first {
             web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
         }
         return web
